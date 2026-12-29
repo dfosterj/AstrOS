@@ -56,6 +56,21 @@ The arm64 build is experimental and only contains the base image:
 - There are no system extensions and no published updates yet.
 - It has been tested in a virtual machine only. Devices that need a device tree, such as most ARM laptops, are not supported yet.
 
+The default distrobox image is only available for x86-64. On arm64, create `~/.config/distrobox/astros.ini` with a native image,
+here the community maintained [archlinuxarm](https://github.com/Menci/docker-archlinuxarm):
+
+```ini
+[astros]
+image=ghcr.io/menci/archlinuxarm:base-devel
+additional_packages="git vim wget curl fastfetch btop"
+pull=true
+start_now=true
+```
+
+```bash
+distrobox assemble create --file ~/.config/distrobox/astros.ini
+```
+
 ### Installing
 
 The installer is a raw disk image. Write it to a USB drive with a tool like `dd`, [caligula](https://github.com/ifd3f/caligula) or balenaEtcher.
