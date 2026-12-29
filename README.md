@@ -33,6 +33,57 @@
 
 For users and contributors, see our [Documentation](https://astros-linux.org/astros/).
 
+## Building
+
+mkosi only runs on Linux. The [`justfile`](./justfile) runs it in a privileged container, so AstrOS can also be built on macOS.
+You need [just](https://just.systems) and Docker or a compatible runtime such as OrbStack.
+
+```bash
+just build
+```
+
+This builds the last commit for the architecture of your machine and writes the installer to `mkosi.output/AstrOS-installer_<arch>.raw`.
+Uncommitted changes are not included. Run `just` to list the individual steps.
+
+The sources, caches and signing keys are kept in the `astros-build` volume, so later builds are faster and use the same keys.
+`just clean` deletes all of it. The keys are generated for local builds, don't use them for releases.
+
+### arm64
+
+The arm64 build is experimental and only contains the base image:
+
+- Packages come from the [unofficial Arch Linux port](https://ports.archlinux.page/aarch64/) and need an ARMv8.2 or newer CPU.
+- There are no system extensions and no published updates yet.
+- It has been tested in a virtual machine only. Devices that need a device tree, such as most ARM laptops, are not supported yet.
+
+The default distrobox image is only available for x86-64. On arm64, create `~/.config/distrobox/astros.ini` with a native image,
+here the community maintained [archlinuxarm](https://github.com/Menci/docker-archlinuxarm):
+
+```ini
+[astros]
+image=ghcr.io/menci/archlinuxarm:base-devel
+additional_packages="git vim wget curl fastfetch btop"
+pull=true
+start_now=true
+```
+
+```bash
+distrobox assemble create --file ~/.config/distrobox/astros.ini
+```
+
+### Installing
+
+The installer is a raw disk image. Write it to a USB drive with a tool like `dd`, [caligula](https://github.com/ifd3f/caligula) or balenaEtcher.
+The installer is not signed, so disable Secure Boot before booting it. A TPM 2.0 is required.
+
+To try it in [UTM](https://mac.getutm.app), create a QEMU virtual machine and change these settings before the first start:
+
+- **QEMU:** enable *UEFI Boot* and *TPM 2.0 Device*, disable *Preload Secure Boot Keys*, then use *Reset UEFI Variables*.
+- **Drives:** remove the CD/DVD drive and import the installer as a non-removable USB disk. It crashes when attached as a CD.
+- **Display:** use `virtio-gpu-pci`.
+
+Remove the installer disk after the installation.
+
 ## Credits & License
 
 > [!NOTE]
