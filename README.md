@@ -58,7 +58,7 @@ The arm64 build is experimental and only contains the base image:
 
 ### Installing
 
-The installer is a disk image, not an ISO 9660 image. Write it to a USB drive with a tool like `dd`, [caligula](https://github.com/ifd3f/caligula) or balenaEtcher.
+The installer is a raw disk image. Write it to a USB drive with a tool like `dd`, [caligula](https://github.com/ifd3f/caligula) or balenaEtcher.
 The installer is not signed, so disable Secure Boot before booting it. A TPM 2.0 is required.
 
 To try it in [UTM](https://mac.getutm.app), create a QEMU virtual machine and change these settings before the first start:
